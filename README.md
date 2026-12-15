@@ -109,6 +109,11 @@ odesílání formulářů a síťové požadavky JavaScriptu.
 Původní zdrojový kód a existující lokální změny jsou zachované. Následující
 historický návod se vztahuje k někdejšímu e-shopu, ne ke statickému archivu.
 
+Soubory `requirements.txt` a `requirements_dev.txt` (Python 2.7, Django 1.8)
+byly odstraněny, aby na ně GitHub Dependabot neposílal bezpečnostní upozornění;
+web Django nepoužívá. Pro případný návrat je obnovte z historie příkazem
+`git show c63fa76:requirements.txt > requirements.txt`.
+
 ## Installation
 
 Prerequisities:
@@ -129,6 +134,10 @@ source bin/activate
 # Install site and dependencies.
 git clone https://github.com/Draciinfo/calendar-eshop.git
 cd calendar-eshop 
+# requirements.txt and requirements_dev.txt were removed from master once the
+# site became a static archive; restore them from the last Django commit:
+git show c63fa76:requirements.txt > requirements.txt
+git show c63fa76:requirements_dev.txt > requirements_dev.txt
 pip install -r requirements.txt
 
 # install developement requirements if needed
