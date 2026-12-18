@@ -188,7 +188,8 @@ class Exporter:
         for element in soup.select("[srcset]"):
             raise ValueError(f"srcset needs explicit processing: {url}")
         for element in soup.select('meta[property="og:image"]'):
-            element["content"] = self.asset(element["content"], url)
+            # Facebook requires an absolute og:image URL
+            element["content"] = f"https://{urlsplit(url).hostname}{self.asset(element['content'], url)}"
         for element in soup.select('link[href]'):
             if set(element.get("rel", [])) & {"stylesheet", "icon", "shortcut"}:
                 element["href"] = self.asset(element["href"], url)
@@ -302,7 +303,11 @@ def verify(output):
                      for match in CSS_URL.finditer(tag["style"])]
             refs += [match[2] for tag in soup.select("style")
                      for match in CSS_URL.finditer(tag.get_text())]
-            refs += [tag["content"] for tag in soup.select('meta[property="og:image"]')]
+            for tag in soup.select('meta[property="og:image"]'):
+                prefix = f"https://{HOSTS[language]}/"
+                if not tag["content"].startswith(prefix):
+                    problems.append(f"og:image is not an absolute URL of this site: {page}")
+                refs.append("/" + tag["content"].removeprefix(prefix).lstrip("/"))
             for ref in refs:
                 parts = urlsplit(ref)
                 if parts.scheme or parts.netloc or not parts.path:
