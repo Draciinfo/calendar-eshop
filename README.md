@@ -19,7 +19,7 @@ webu; databázové exporty ani lokální členské soubory se do něj nekopíruj
 součty původního HTML. Dne 31. října 2026 byl archiv nasazen na obě produkční
 domény na serveru `oram.cz`; původní Django proces byl odstaven.
 
-Produkční vydání je `/www/calendar-archive/releases/20261031T214133Z`,
+Produkční vydání je `/www/calendar-archive/releases/20261218T164927Z`,
 odkaz `/www/calendar-archive/current` na něj směruje oba weby. Nginx používá
 konfiguraci z `/www/calendar-archive/config/`; soubory v tomto repozitáři
 `calendareshop/confs/archive/` odpovídají tomuto umístění.
